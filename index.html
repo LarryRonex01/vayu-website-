@@ -7,15 +7,14 @@
   <style>
     :root {
       --ms-blue: #0078D4;
-      --ms-blue-hover: #005A9E;
-      --ms-blue-glow: rgba(0, 120, 212, 0.28);
+      --ms-blue-hover: #0066B8;
       --ms-blue-light: #4DA3FF;
       --bg-black: #000000;
-      --bg-surface: #090B0E;
-      --bg-card: #111419;
-      --border: #242933;
+      --bg-surface: #0D0E11;
+      --bg-card: #121418;
+      --border-color: #262930;
       --text-white: #FFFFFF;
-      --text-muted: #B6BEC9;
+      --text-muted: #B4B8C0;
     }
 
     * {
@@ -41,111 +40,112 @@
       color: inherit;
     }
 
-    /* Top Navbar */
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      height: 68px;
-      padding: 0 6%;
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 6%;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .brand {
+    .logo {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.22rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.3px;
+      color: var(--text-white);
     }
 
-    .ms-tiles {
-      width: 22px;
-      height: 22px;
+    .logo-icon {
+      width: 24px;
+      height: 24px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 2px;
     }
 
-    .ms-tiles span {
+    .logo-icon span {
       background: var(--ms-blue);
       border-radius: 1px;
     }
 
-    .ms-tiles span:nth-child(2),
-    .ms-tiles span:nth-child(3) {
-      background: #FFFFFF;
+    .logo-icon span:nth-child(2),
+    .logo-icon span:nth-child(3) {
+      background: var(--text-white);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
 
-    .nav-menu {
-      list-style: none;
+    .nav-links {
       display: flex;
-      gap: 22px;
+      list-style: none;
+      gap: 24px;
     }
 
-    .nav-menu a {
+    .nav-links a {
       font-size: 0.92rem;
       color: var(--text-muted);
       transition: color 0.2s ease;
     }
 
-    .nav-menu a:hover {
+    .nav-links a:hover {
       color: var(--text-white);
     }
 
-    .btn-blue {
-      background: var(--ms-blue);
-      color: #FFFFFF;
-      padding: 10px 20px;
+    .btn-primary {
+      background-color: var(--ms-blue);
+      color: var(--text-white);
+      padding: 9px 18px;
       border-radius: 4px;
       font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid var(--ms-blue);
-      display: inline-block;
-      transition: background 0.2s ease, transform 0.15s ease;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-block;
     }
 
-    .btn-blue:hover {
-      background: var(--ms-blue-hover);
+    .btn-primary:hover {
+      background-color: var(--ms-blue-hover);
       transform: translateY(-1px);
     }
 
-    .btn-outline {
-      background: transparent;
-      color: #FFFFFF;
-      padding: 10px 20px;
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-white);
+      padding: 9px 18px;
       border-radius: 4px;
       font-size: 0.92rem;
       font-weight: 600;
-      border: 1px solid #48505E;
-      display: inline-block;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      border: 1px solid #454A54;
       cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      display: inline-block;
     }
 
-    .btn-outline:hover {
-      border-color: #FFFFFF;
+    .btn-secondary:hover {
+      border-color: var(--text-white);
       background: rgba(255, 255, 255, 0.06);
     }
 
-    .hamburger {
+    .menu-toggle {
       display: none;
       background: none;
       border: none;
-      color: #FFFFFF;
+      color: var(--text-white);
       font-size: 1.5rem;
       cursor: pointer;
     }
@@ -154,79 +154,86 @@
     .hero {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 72px 6% 68px;
+      padding: 80px 6% 72px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 44px;
+      gap: 48px;
     }
 
-    .eyebrow {
+    .hero-tag {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1.1px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--ms-blue-light);
       margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.45rem, 5vw, 4.1rem);
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
       font-weight: 700;
       line-height: 1.08;
-      letter-spacing: -1.1px;
-      background: linear-gradient(90deg, #FFFFFF 0%, #66B5FF 48%, #0078D4 100%);
+      letter-spacing: -1.2px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #4DA3FF 48%, #0078D4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .hero p {
+    .hero-content p {
+      font-size: 1.1rem;
       color: var(--text-muted);
-      font-size: 1.08rem;
-      max-width: 530px;
-      margin-bottom: 30px;
+      max-width: 520px;
+      margin-bottom: 32px;
     }
 
-    .hero-cta {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .robot-stage {
-      background: radial-gradient(circle at 50% 35%, rgba(0, 120, 212, 0.25), #0B0E14 72%);
-      border: 1px solid rgba(0, 120, 212, 0.45);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 24px 60px var(--ms-blue-glow);
+    .hero-visual {
       display: flex;
-      flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
     }
 
-    .robot-stage svg {
+    .hero-image-frame {
       width: 100%;
-      max-width: 440px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 120, 212, 0.45);
+      background: radial-gradient(circle at center, rgba(0, 120, 212, 0.22), #0D0E11 75%);
+      box-shadow: 0 24px 60px rgba(0, 120, 212, 0.18);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
       height: auto;
       display: block;
+      object-fit: cover;
     }
 
-    .stage-meta {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
+    .hero-fallback {
+      display: none;
+      flex-direction: column;
       align-items: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+      justify-content: center;
+      padding: 48px 24px;
+      text-align: center;
     }
 
-    .stage-meta strong {
-      color: var(--ms-blue-light);
+    .hero-fallback .emoji {
+      font-size: 7.5rem;
+      line-height: 1;
+      margin-bottom: 12px;
     }
 
     /* Sections */
@@ -236,38 +243,39 @@
       padding: 76px 6%;
     }
 
-    .section-head {
-      margin-bottom: 38px;
+    .section-header {
+      margin-bottom: 40px;
     }
 
-    .section-head h2 {
-      font-size: clamp(1.75rem, 3vw, 2.3rem);
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
       font-weight: 600;
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
     }
 
-    .section-head p {
+    .section-header p {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
+      max-width: 620px;
     }
 
-    /* Robots Grid */
+    /* Robot Cards */
     .robots-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 24px;
     }
 
     .robot-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 28px 24px;
+      padding: 32px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.25s ease, transform 0.2s ease;
     }
 
     .robot-card:hover {
@@ -285,18 +293,18 @@
     }
 
     .robot-card h3 {
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       font-weight: 600;
       margin-bottom: 10px;
     }
 
     .robot-card p {
       color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 22px;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
     }
 
-    .badge-protected {
+    .protected-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -310,24 +318,24 @@
       width: fit-content;
     }
 
-    /* Features Band */
+    /* Features Section */
     .features-band {
       background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .feature-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 26px 22px;
+      padding: 28px 22px;
       transition: border-color 0.2s ease;
     }
 
@@ -336,13 +344,13 @@
     }
 
     .feature-icon {
-      font-size: 1.75rem;
-      margin-bottom: 12px;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
       display: inline-block;
     }
 
     .feature-card h3 {
-      font-size: 1.06rem;
+      font-size: 1.1rem;
       font-weight: 600;
       margin-bottom: 8px;
     }
@@ -355,7 +363,7 @@
     /* Footer */
     footer {
       background: var(--bg-black);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-color);
       padding: 36px 6%;
       text-align: center;
       color: var(--text-muted);
@@ -367,15 +375,15 @@
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding-top: 48px;
+        padding-top: 56px;
       }
 
-      .hero p {
+      .hero-content p {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .hero-cta {
+      .hero-actions {
         justify-content: center;
       }
 
@@ -386,7 +394,7 @@
     }
 
     @media (max-width: 768px) {
-      .hamburger {
+      .menu-toggle {
         display: block;
       }
 
@@ -396,19 +404,19 @@
         top: 68px;
         left: 0;
         right: 0;
-        background: #090B0E;
-        border-bottom: 1px solid var(--border);
+        background: #0A0B0E;
+        border-bottom: 1px solid var(--border-color);
         flex-direction: column;
         align-items: flex-start;
         padding: 20px 6%;
-        gap: 16px;
+        gap: 18px;
       }
 
-      .nav-right.open {
+      .nav-right.active {
         display: flex;
       }
 
-      .nav-menu {
+      .nav-links {
         flex-direction: column;
         gap: 14px;
         width: 100%;
@@ -425,90 +433,55 @@
 
   <!-- Top Navbar -->
   <header class="navbar">
-    <a href="#" class="brand">
-      <span class="ms-tiles" aria-hidden="true">
+    <a href="#" class="logo">
+      <span class="logo-icon" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
       </span>
       VAYU Robotics
     </a>
 
-    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
 
-    <nav class="nav-right" id="navRight">
-      <ul class="nav-menu">
+    <nav class="nav-right" id="navMenu">
+      <ul class="nav-links">
         <li><a href="#products">Products</a></li>
         <li><a href="#robots">Robots</a></li>
         <li><a href="#solutions">Solutions</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#support">Support</a></li>
       </ul>
-      <a href="#download" class="btn-blue">Get VAYU App</a>
+      <a href="#download" class="btn-primary">Get VAYU App</a>
     </nav>
   </header>
 
   <!-- Hero Section -->
   <section class="hero" id="products">
-    <div>
-      <span class="eyebrow">Enterprise AMR Platform</span>
+    <div class="hero-content">
+      <span class="hero-tag">Autonomous Mobile Robots</span>
       <h1>Future of Warehouse Robotics.</h1>
-      <p>Clean, autonomous warehouse robots engineered for high-payload logistics, hardware-bound security, and real-time fleet control.</p>
-      <div class="hero-cta">
-        <a href="#robots" class="btn-blue">Explore Robots</a>
-        <a href="#download" class="btn-outline">Download App</a>
+      <p>Intelligent autonomous robots engineered for modern warehouses—combining speed, safety, and enterprise-grade control.</p>
+      <div class="hero-actions">
+        <a href="#robots" class="btn-primary">Explore Robots</a>
+        <a href="#download" class="btn-secondary">Download App</a>
       </div>
     </div>
 
-    <div class="robot-stage">
-      <svg viewBox="0 0 440 280" role="img" aria-label="VAYU Autonomous Warehouse Robot">
-        <defs>
-          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FFFFFF" />
-            <stop offset="100%" stop-color="#CBD5E1" />
-          </linearGradient>
-          <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#0078D4" />
-            <stop offset="100%" stop-color="#4DA3FF" />
-          </linearGradient>
-        </defs>
-
-        <!-- Floor Grid -->
-        <line x1="20" y1="242" x2="420" y2="242" stroke="#2B3548" stroke-width="2" />
-        <ellipse cx="220" cy="244" rx="155" ry="12" fill="rgba(0,120,212,0.24)" />
-
-        <!-- Cargo Rack -->
-        <rect x="128" y="42" width="184" height="14" rx="3" fill="#334155" />
-        <rect x="136" y="56" width="8" height="92" fill="#64748B" />
-        <rect x="296" y="56" width="8" height="92" fill="#64748B" />
-        <rect x="148" y="64" width="66" height="44" rx="4" fill="#0078D4" />
-        <rect x="224" y="64" width="68" height="44" rx="4" fill="#1E293B" stroke="#4DA3FF" stroke-width="1.5" />
-        <rect x="148" y="114" width="144" height="32" rx="4" fill="#E2E8F0" />
-
-        <!-- AMR Chassis -->
-        <path d="M82 152 Q96 144 120 144 L334 144 Q358 144 366 172 L374 216 Q375 228 360 228 L86 228 Q72 228 74 212 Z" fill="url(#bodyGrad)" />
-        <!-- Sensor Visor -->
-        <path d="M98 176 L262 176 L254 198 L92 198 Z" fill="#0B0F17" />
-        <rect x="112" y="183" width="128" height="8" rx="4" fill="url(#visorGrad)" />
-        <!-- Side Stripe -->
-        <rect x="278" y="164" width="64" height="8" rx="4" fill="#0078D4" />
-        <text x="280" y="205" fill="#0F172A" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">VAYU</text>
-
-        <!-- Wheels -->
-        <circle cx="136" cy="228" r="15" fill="#0F172A" stroke="#0078D4" stroke-width="3" />
-        <circle cx="316" cy="228" r="15" fill="#0F172A" stroke="#0078D4" stroke-width="3" />
-      </svg>
-
-      <div class="stage-meta">
-        <span><strong>VAYU AMR</strong> • LiDAR + SLAM</span>
-        <span>Serial + Key Locked</span>
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <img src="82339.jpg" alt="VAYU Autonomous Warehouse Robot" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+        <div class="hero-fallback" id="heroFallback">
+          <div class="emoji" role="img" aria-label="Robot">🤖</div>
+          <span style="color: #4DA3FF; font-weight: 600; letter-spacing: 1px;">VAYU AMR FLEET</span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 3 Robot Cards -->
   <section class="section" id="robots">
-    <div class="section-head">
+    <div class="section-header">
       <h2>Autonomous Robot Fleet</h2>
-      <p>Precision hardware built for heavy pallets, automated picking, and high-speed fulfillment.</p>
+      <p>Built for heavy loads, precision picking, and high-speed warehouse delivery.</p>
     </div>
 
     <div class="robots-grid" id="pricing">
@@ -516,27 +489,27 @@
         <div>
           <span class="robot-id">VAYU-RBT-001</span>
           <h3>Heavy Lifting Robot, 500kg</h3>
-          <p>High-torque autonomous platform engineered for safe pallet transport and industrial bay loading.</p>
+          <p>High-torque autonomous platform built to move heavy pallets and industrial cargo safely across warehouse floors.</p>
         </div>
-        <span class="badge-protected">🔒 Serial + Key Protected</span>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
 
       <div class="robot-card">
         <div>
           <span class="robot-id">VAYU-RBT-002</span>
           <h3>Pick &amp; Place Robot</h3>
-          <p>Accurate robotic unit designed for automated sorting, shelf alignment, and order fulfillment.</p>
+          <p>Precision robotic unit designed for automated sorting, shelf handling, and accurate fulfillment workflows.</p>
         </div>
-        <span class="badge-protected">🔒 Serial + Key Protected</span>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
 
       <div class="robot-card">
         <div>
           <span class="robot-id">VAYU-RBT-003</span>
           <h3>High Speed Delivery Robot</h3>
-          <p>Agile AMR built for rapid, collision-aware point-to-point movement inside high-volume aisles.</p>
+          <p>Agile, collision-avoiding AMR engineered for rapid point-to-point parcel movement in busy warehouse aisles.</p>
         </div>
-        <span class="badge-protected">🔒 Serial + Key Protected</span>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
     </div>
   </section>
@@ -544,34 +517,34 @@
   <!-- 4 Features Section -->
   <div class="features-band" id="solutions">
     <section class="section">
-      <div class="section-head">
-        <h2>Core Capabilities</h2>
-        <p>Enterprise security, speed, and mobile command in one unified architecture.</p>
+      <div class="section-header">
+        <h2>Enterprise-Grade Features</h2>
+        <p>Everything you need to run and protect your autonomous warehouse fleet.</p>
       </div>
 
       <div class="features-grid">
         <div class="feature-card">
           <span class="feature-icon">🛡️</span>
           <h3>100% Secure (Serial + Key + OTP)</h3>
-          <p>Hardware-bound licensing with serial verification, key checks, and OTP handshake.</p>
+          <p>Multi-layer authentication ensures only verified operators can access and command your robots.</p>
         </div>
 
         <div class="feature-card">
           <span class="feature-icon">⚡</span>
           <h3>Super Fast</h3>
-          <p>Low-latency task dispatch and optimized pathing keep warehouse throughput high.</p>
+          <p>Low-latency task dispatch and optimized routing keep warehouse operations moving smoothly.</p>
         </div>
 
         <div class="feature-card">
           <span class="feature-icon">🧠</span>
           <h3>Smart AI</h3>
-          <p>Adaptive routing and obstacle avoidance respond cleanly to live warehouse traffic.</p>
+          <p>Intelligent navigation and obstacle detection adapt in real time to changing aisles.</p>
         </div>
 
         <div class="feature-card" id="download">
           <span class="feature-icon">📱</span>
           <h3>App Control</h3>
-          <p>Monitor live robot telemetry, assign jobs, and trigger emergency stops from the VAYU App.</p>
+          <p>Monitor live fleet status, assign tasks, and trigger emergency stops directly from the VAYU App.</p>
         </div>
       </div>
     </section>
@@ -583,16 +556,16 @@
   </footer>
 
   <script>
-    const hamburger = document.getElementById('hamburger');
-    const navRight = document.getElementById('navRight');
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
 
-    hamburger.addEventListener('click', () => {
-      navRight.classList.toggle('open');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
     });
 
-    document.querySelectorAll('.nav-menu a, .btn-blue').forEach((el) => {
-      el.addEventListener('click', () => {
-        navRight.classList.remove('open');
+    document.querySelectorAll('.nav-links a, .btn-primary').forEach(item => {
+      item.addEventListener('click', () => {
+        navMenu.classList.remove('active');
       });
     });
   </script>
