@@ -15,6 +15,18 @@ jobs:
         pip install buildozer
         sudo apt-get update
         sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
+    - name: Install Android cmdline-tools
+      run: |
+        export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
+        mkdir -p $ANDROID_HOME/cmdline-tools
+        cd /tmp
+        wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdtools.zip
+        unzip -q cmdtools.zip -d $ANDROID_HOME/cmdline-tools
+        mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
+        mkdir -p $ANDROID_HOME/tools/bin
+        cp $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager || true
+        yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+        echo "SDKMANGER INSTALLED OK"
     - name: Build APK
       run: |
         if [ ! -f buildozer.spec ]; then buildozer init; fi
@@ -28,12 +40,6 @@ jobs:
         sed -i 's/^android.minapi = .*/android.minapi = 24/' buildozer.spec
         sed -i 's/^android.ndk = .*/android.ndk = 25b/' buildozer.spec
         sed -i 's/^android.accept_sdk_license = .*/android.accept_sdk_license = True/' buildozer.spec
-        # Naya SDK License Fix - Purana tools/bin wala Rasta Hataya
-        export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
-        mkdir -p $ANDROID_HOME/cmdline-tools
-        yes | buildozer -v android debug || true
-        # License ko sahi naye raste se accept karo
-        yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || yes | $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager --licenses || true
         buildozer -v android debug
     - uses: actions/upload-artifact@v4
       with:
