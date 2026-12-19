@@ -7,14 +7,14 @@
   <style>
     :root {
       --ms-blue: #0078D4;
-      --ms-blue-hover: #005A9E;
+      --ms-blue-hover: #0066B8;
       --ms-blue-light: #4DA3FF;
       --bg-black: #000000;
-      --bg-surface: #0A0C10;
-      --bg-card: #12151C;
-      --border-color: #252A34;
+      --bg-surface: #0D0E11;
+      --bg-card: #121418;
+      --border-color: #262930;
       --text-white: #FFFFFF;
-      --text-muted: #B8C0CC;
+      --text-muted: #B4B8C0;
     }
 
     * {
@@ -45,7 +45,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       padding: 0 6%;
@@ -62,36 +62,37 @@
       font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.3px;
+      color: var(--text-white);
     }
 
-    .logo-grid {
-      width: 22px;
-      height: 22px;
+    .logo-icon {
+      width: 24px;
+      height: 24px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 2px;
     }
 
-    .logo-grid span {
+    .logo-icon span {
       background: var(--ms-blue);
       border-radius: 1px;
     }
 
-    .logo-grid span:nth-child(2),
-    .logo-grid span:nth-child(3) {
-      background: #FFFFFF;
+    .logo-icon span:nth-child(2),
+    .logo-icon span:nth-child(3) {
+      background: var(--text-white);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
 
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 22px;
+      gap: 24px;
     }
 
     .nav-links a {
@@ -105,36 +106,38 @@
     }
 
     .btn-primary {
-      background: var(--ms-blue);
-      color: #FFFFFF;
-      padding: 10px 20px;
+      background-color: var(--ms-blue);
+      color: var(--text-white);
+      padding: 9px 18px;
       border-radius: 4px;
       font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid var(--ms-blue);
-      display: inline-block;
+      cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-block;
     }
 
     .btn-primary:hover {
-      background: var(--ms-blue-hover);
+      background-color: var(--ms-blue-hover);
       transform: translateY(-1px);
     }
 
     .btn-secondary {
-      background: transparent;
-      color: #FFFFFF;
-      padding: 10px 20px;
+      background-color: transparent;
+      color: var(--text-white);
+      padding: 9px 18px;
       border-radius: 4px;
       font-size: 0.92rem;
       font-weight: 600;
-      border: 1px solid #454B58;
-      display: inline-block;
+      border: 1px solid #454A54;
+      cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease;
+      display: inline-block;
     }
 
     .btn-secondary:hover {
-      border-color: #FFFFFF;
+      border-color: var(--text-white);
       background: rgba(255, 255, 255, 0.06);
     }
 
@@ -142,7 +145,7 @@
       display: none;
       background: none;
       border: none;
-      color: #FFFFFF;
+      color: var(--text-white);
       font-size: 1.5rem;
       cursor: pointer;
     }
@@ -151,79 +154,84 @@
     .hero {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 68px 6% 72px;
+      padding: 80px 6% 72px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 44px;
+      gap: 48px;
     }
 
-    .hero-badge {
+    .hero-tag {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--ms-blue-light);
       margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4rem);
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -1px;
-      background: linear-gradient(90deg, #FFFFFF 0%, #4DA3FF 45%, #0078D4 100%);
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #4DA3FF 48%, #0078D4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .hero p {
+    .hero-content p {
+      font-size: 1.1rem;
       color: var(--text-muted);
-      font-size: 1.08rem;
       max-width: 520px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
-    .hero-buttons {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
-    /* Clean Separate Robot Image Card (Not dimmed background) */
     .hero-visual {
-      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    .image-card {
+    .hero-image-frame {
       width: 100%;
-      background: linear-gradient(145deg, #101826, #0A0C10);
-      border: 1px solid rgba(0, 120, 212, 0.45);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 120, 212, 0.22);
+      border: 1px solid rgba(0, 120, 212, 0.45);
+      background: radial-gradient(circle at center, rgba(0, 120, 212, 0.22), #0D0E11 75%);
+      box-shadow: 0 24px 60px rgba(0, 120, 212, 0.18);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .image-card img {
+    .hero-image-frame img {
       width: 100%;
       height: auto;
       display: block;
-      object-fit: contain;
+      object-fit: cover;
     }
 
-    .image-fallback {
+    .hero-fallback {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 60px 20px;
+      padding: 48px 24px;
       text-align: center;
     }
 
-    .image-fallback .emoji {
-      font-size: 6.5rem;
+    .hero-fallback .emoji {
+      font-size: 7.5rem;
       line-height: 1;
       margin-bottom: 12px;
     }
@@ -232,40 +240,42 @@
     .section {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 72px 6%;
+      padding: 76px 6%;
     }
 
     .section-header {
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
       font-weight: 600;
-      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
+      max-width: 620px;
     }
 
-    /* Robots Grid */
+    /* Robot Cards */
     .robots-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 24px;
     }
 
     .robot-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 28px 24px;
+      padding: 32px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.25s ease, transform 0.2s ease;
     }
 
     .robot-card:hover {
@@ -273,28 +283,28 @@
       transform: translateY(-4px);
     }
 
-    .robot-code {
+    .robot-id {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--ms-blue-light);
       letter-spacing: 0.8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: inline-block;
     }
 
     .robot-card h3 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 600;
       margin-bottom: 10px;
     }
 
     .robot-card p {
       color: var(--text-muted);
-      font-size: 0.93rem;
-      margin-bottom: 22px;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
     }
 
-    .security-tag {
+    .protected-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -308,7 +318,7 @@
       width: fit-content;
     }
 
-    /* Features Band */
+    /* Features Section */
     .features-band {
       background: var(--bg-surface);
       border-top: 1px solid var(--border-color);
@@ -318,14 +328,14 @@
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .feature-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 26px 20px;
+      padding: 28px 22px;
       transition: border-color 0.2s ease;
     }
 
@@ -335,12 +345,12 @@
 
     .feature-icon {
       font-size: 1.8rem;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: inline-block;
     }
 
     .feature-card h3 {
-      font-size: 1.06rem;
+      font-size: 1.1rem;
       font-weight: 600;
       margin-bottom: 8px;
     }
@@ -354,26 +364,26 @@
     footer {
       background: var(--bg-black);
       border-top: 1px solid var(--border-color);
-      padding: 34px 6%;
+      padding: 36px 6%;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    /* Mobile Responsive */
+    /* Responsive */
     @media (max-width: 992px) {
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding-top: 48px;
+        padding-top: 56px;
       }
 
-      .hero p {
+      .hero-content p {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .hero-buttons {
+      .hero-actions {
         justify-content: center;
       }
 
@@ -394,12 +404,12 @@
         top: 68px;
         left: 0;
         right: 0;
-        background: #0A0C10;
+        background: #0A0B0E;
         border-bottom: 1px solid var(--border-color);
         flex-direction: column;
         align-items: flex-start;
         padding: 20px 6%;
-        gap: 16px;
+        gap: 18px;
       }
 
       .nav-right.active {
@@ -421,10 +431,10 @@
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Top Navbar -->
   <header class="navbar">
     <a href="#" class="logo">
-      <span class="logo-grid" aria-hidden="true">
+      <span class="logo-icon" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
       </span>
       VAYU Robotics
@@ -446,22 +456,22 @@
 
   <!-- Hero Section -->
   <section class="hero" id="products">
-    <div>
-      <span class="hero-badge">Autonomous Mobile Robots</span>
+    <div class="hero-content">
+      <span class="hero-tag">Autonomous Mobile Robots</span>
       <h1>Future of Warehouse Robotics.</h1>
-      <p>Enterprise-grade autonomous robots built for speed, accuracy, and hardware-level security in modern warehouses.</p>
-      <div class="hero-buttons">
+      <p>Intelligent autonomous robots engineered for modern warehouses—combining speed, safety, and enterprise-grade control.</p>
+      <div class="hero-actions">
         <a href="#robots" class="btn-primary">Explore Robots</a>
         <a href="#download" class="btn-secondary">Download App</a>
       </div>
     </div>
 
     <div class="hero-visual">
-      <div class="image-card">
-        <img src="82339.jpg" alt="VAYU Warehouse Robot" onerror="this.style.display='none'; document.getElementById('fallbackIcon').style.display='flex';" />
-        <div class="image-fallback" id="fallbackIcon">
+      <div class="hero-image-frame">
+        <img src="82339.jpg" alt="VAYU Autonomous Warehouse Robot" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+        <div class="hero-fallback" id="heroFallback">
           <div class="emoji" role="img" aria-label="Robot">🤖</div>
-          <span style="color: #4DA3FF; font-weight: 600;">VAYU AMR SERIES</span>
+          <span style="color: #4DA3FF; font-weight: 600; letter-spacing: 1px;">VAYU AMR FLEET</span>
         </div>
       </div>
     </div>
@@ -470,36 +480,36 @@
   <!-- 3 Robot Cards -->
   <section class="section" id="robots">
     <div class="section-header">
-      <h2>Our Autonomous Robots</h2>
-      <p>Reliable industrial robots designed for heavy lifting, picking, and high-speed delivery.</p>
+      <h2>Autonomous Robot Fleet</h2>
+      <p>Built for heavy loads, precision picking, and high-speed warehouse delivery.</p>
     </div>
 
     <div class="robots-grid" id="pricing">
       <div class="robot-card">
         <div>
-          <span class="robot-code">VAYU-RBT-001</span>
+          <span class="robot-id">VAYU-RBT-001</span>
           <h3>Heavy Lifting Robot, 500kg</h3>
-          <p>High-torque autonomous platform engineered to transport heavy pallets safely across warehouse zones.</p>
+          <p>High-torque autonomous platform built to move heavy pallets and industrial cargo safely across warehouse floors.</p>
         </div>
-        <span class="security-tag">🔒 Serial + Key Protected</span>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
 
       <div class="robot-card">
         <div>
-          <span class="robot-code">VAYU-RBT-002</span>
+          <span class="robot-id">VAYU-RBT-002</span>
           <h3>Pick &amp; Place Robot</h3>
-          <p>Precision robotic unit built for automated sorting, rack handling, and accurate fulfillment tasks.</p>
+          <p>Precision robotic unit designed for automated sorting, shelf handling, and accurate fulfillment workflows.</p>
         </div>
-        <span class="security-tag">🔒 Serial + Key Protected</span>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
 
       <div class="robot-card">
         <div>
-          <span class="robot-code">VAYU-RBT-003</span>
+          <span class="robot-id">VAYU-RBT-003</span>
           <h3>High Speed Delivery Robot</h3>
-          <p>Agile AMR built for rapid, collision-free point-to-point parcel movement inside busy aisles.</p>
+          <p>Agile, collision-avoiding AMR engineered for rapid point-to-point parcel movement in busy warehouse aisles.</p>
         </div>
-        <span class="security-tag">🔒 Serial + Key Protected</span>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
     </div>
   </section>
@@ -508,33 +518,33 @@
   <div class="features-band" id="solutions">
     <section class="section">
       <div class="section-header">
-        <h2>Core Features</h2>
-        <p>Clean, secure, and built for real-time warehouse operations.</p>
+        <h2>Enterprise-Grade Features</h2>
+        <p>Everything you need to run and protect your autonomous warehouse fleet.</p>
       </div>
 
       <div class="features-grid">
         <div class="feature-card">
           <span class="feature-icon">🛡️</span>
           <h3>100% Secure (Serial + Key + OTP)</h3>
-          <p>Multi-layer authentication locks every robot to verified serial numbers, access keys, and OTP.</p>
+          <p>Multi-layer authentication ensures only verified operators can access and command your robots.</p>
         </div>
 
         <div class="feature-card">
           <span class="feature-icon">⚡</span>
           <h3>Super Fast</h3>
-          <p>Instant task dispatch and optimized routing keep your warehouse moving without delay.</p>
+          <p>Low-latency task dispatch and optimized routing keep warehouse operations moving smoothly.</p>
         </div>
 
         <div class="feature-card">
           <span class="feature-icon">🧠</span>
           <h3>Smart AI</h3>
-          <p>Intelligent navigation and obstacle avoidance adapt in real time to warehouse traffic.</p>
+          <p>Intelligent navigation and obstacle detection adapt in real time to changing aisles.</p>
         </div>
 
         <div class="feature-card" id="download">
           <span class="feature-icon">📱</span>
           <h3>App Control</h3>
-          <p>Track robot status, send tasks, and trigger emergency stop directly from the VAYU App.</p>
+          <p>Monitor live fleet status, assign tasks, and trigger emergency stops directly from the VAYU App.</p>
         </div>
       </div>
     </section>
@@ -553,8 +563,8 @@
       navMenu.classList.toggle('active');
     });
 
-    document.querySelectorAll('.nav-links a, .btn-primary').forEach(link => {
-      link.addEventListener('click', () => {
+    document.querySelectorAll('.nav-links a, .btn-primary').forEach(item => {
+      item.addEventListener('click', () => {
         navMenu.classList.remove('active');
       });
     });
