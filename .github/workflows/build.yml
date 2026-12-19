@@ -21,6 +21,9 @@ jobs:
           sed -i 's/^package.domain = .*/package.domain = org.nexl/' buildozer.spec
           sed -i 's/^requirements = .*/requirements = python3,kivy==2.3.1/' buildozer.spec
           sed -i 's/^android.api = .*/android.api = 33/' buildozer.spec
+          sed -i 's/^#android.accept_sdk_license.*/android.accept_sdk_license = True/' buildozer.spec
+          mkdir -p ~/.android && echo "8933bad161af4178b1185d1a37fbf41ea5269c55" > ~/.android/repositories.cfg
+          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --licenses || true
           buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
