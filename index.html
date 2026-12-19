@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VAYU 1.0 | AMR Warehouse Robot OS - NEXL C-CORP</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAYU Robotics | Future of Warehouse Robotics</title>
   <style>
     :root {
-      --bg-black: #030712;
-      --bg-dark-blue: #0a1122;
-      --bg-card: #0f172a;
-      --neon-green: #22C55E;
-      --neon-green-glow: rgba(34, 197, 94, 0.35);
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --danger: #ef4444;
+      --ms-blue: #0078D4;
+      --ms-blue-hover: #0066B8;
+      --ms-blue-light: #4DA3FF;
+      --bg-black: #000000;
+      --bg-surface: #0D0E11;
+      --bg-card: #121418;
+      --border-color: #262930;
+      --text-white: #FFFFFF;
+      --text-muted: #B4B8C0;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     }
 
     html {
@@ -35,741 +35,539 @@
       overflow-x: hidden;
     }
 
-    /* Header */
-    header {
-      position: fixed;
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
       top: 0;
-      width: 100%;
       z-index: 1000;
-      background: rgba(3, 7, 18, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 16px 6%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 6%;
+      height: 68px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
     }
 
     .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--text-white);
-      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-white);
     }
 
-    .logo-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--neon-green);
-      border-radius: 50%;
-      box-shadow: 0 0 12px var(--neon-green);
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
     }
 
-    nav {
+    .logo-icon span {
+      background: var(--ms-blue);
+      border-radius: 1px;
+    }
+
+    .logo-icon span:nth-child(2),
+    .logo-icon span:nth-child(3) {
+      background: var(--text-white);
+    }
+
+    .nav-right {
       display: flex;
-      gap: 28px;
       align-items: center;
+      gap: 28px;
     }
 
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    .nav-links a {
       font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.25s;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
     }
 
-    nav a:hover {
-      color: var(--neon-green);
+    .nav-links a:hover {
+      color: var(--text-white);
     }
 
-    .nav-cta {
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      color: var(--neon-green) !important;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      font-weight: 600 !important;
+    .btn-primary {
+      background-color: var(--ms-blue);
+      color: var(--text-white);
+      padding: 9px 18px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--ms-blue);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      display: inline-block;
     }
 
-    .nav-cta:hover {
-      background: var(--neon-green);
-      color: #030712 !important;
+    .btn-primary:hover {
+      background-color: var(--ms-blue-hover);
+      transform: translateY(-1px);
     }
 
-    .menu-btn {
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-white);
+      padding: 9px 18px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid #454A54;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .menu-toggle {
       display: none;
       background: none;
       border: none;
       color: var(--text-white);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       cursor: pointer;
     }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 30px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--neon-green);
-      color: #030712;
-      box-shadow: 0 0 24px var(--neon-green-glow);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 36px rgba(34, 197, 94, 0.6);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-white);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--neon-green);
-      color: var(--neon-green);
-    }
-
-    /* 1. Hero Section */
+    /* Hero Section */
     .hero {
-      min-height: 100vh;
-      display: flex;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 6% 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 6% 80px;
-      position: relative;
-      background:
-        linear-gradient(to bottom, rgba(3, 7, 18, 0.72), rgba(10, 17, 34, 0.92)),
-        url('robot.jpg') center/cover no-repeat;
+      gap: 48px;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 60%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 850px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .badge {
+    .hero-tag {
       display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: var(--neon-green);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      color: var(--ms-blue-light);
+      margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.6rem);
-      font-weight: 800;
-      letter-spacing: -1.5px;
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      font-weight: 700;
       line-height: 1.08;
-      margin-bottom: 20px;
-      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      letter-spacing: -1.2px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #4DA3FF 48%, #0078D4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
     }
 
-    .hero p {
-      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    .hero-content p {
+      font-size: 1.1rem;
       color: var(--text-muted);
-      margin-bottom: 38px;
-      font-weight: 400;
+      max-width: 520px;
+      margin-bottom: 32px;
     }
 
-    .hero-buttons {
+    .hero-actions {
       display: flex;
-      gap: 16px;
-      justify-content: center;
       flex-wrap: wrap;
+      gap: 14px;
     }
 
-    /* Section Commons */
-    section {
-      padding: 100px 6%;
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    .section-dark {
-      background: var(--bg-dark-blue);
+    .hero-image-frame {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 120, 212, 0.45);
+      background: radial-gradient(circle at center, rgba(0, 120, 212, 0.22), #0D0E11 75%);
+      box-shadow: 0 24px 60px rgba(0, 120, 212, 0.18);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .hero-fallback .emoji {
+      font-size: 7.5rem;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 76px 6%;
     }
 
     .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 60px;
+      margin-bottom: 40px;
     }
 
     .section-header h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1rem;
+      max-width: 620px;
     }
 
-    /* 2. Features Section */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px 26px;
-      transition: all 0.3s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(34, 197, 94, 0.45);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.12);
-      color: var(--neon-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 20px;
-      border: 1px solid rgba(34, 197, 94, 0.25);
-    }
-
-    .feature-card.danger .feature-icon {
-      background: rgba(239, 68, 68, 0.12);
-      color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.3);
-    }
-
-    .feature-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    /* 3. How It Works */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 28px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .step-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 36px 28px;
-      position: relative;
-      text-align: center;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--neon-green);
-      color: #030712;
-      font-weight: 800;
-      font-size: 1.2rem;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      box-shadow: 0 0 20px var(--neon-green-glow);
-    }
-
-    .step-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .step-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* 4. Robots Section */
+    /* Robot Cards */
     .robots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      max-width: 1150px;
-      margin: 0 auto;
     }
 
     .robot-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 28px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 32px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.3s;
+      transition: border-color 0.25s ease, transform 0.2s ease;
     }
 
     .robot-card:hover {
-      border-color: var(--neon-green);
-    }
-
-    .robot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
+      border-color: var(--ms-blue);
+      transform: translateY(-4px);
     }
 
     .robot-id {
-      font-family: monospace;
-      font-size: 1rem;
-      color: var(--neon-green);
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(34, 197, 94, 0.14);
-      color: var(--neon-green);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--neon-green);
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.2); }
+      color: var(--ms-blue-light);
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      display: inline-block;
     }
 
     .robot-card h3 {
       font-size: 1.35rem;
-      margin-bottom: 6px;
+      font-weight: 600;
+      margin-bottom: 10px;
     }
 
     .robot-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* 5. Download Section */
-    .download-box {
-      max-width: 820px;
-      margin: 0 auto;
-      text-align: center;
-      padding: 64px 32px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #0f172a 0%, #052e16 100%);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .download-box h2 {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      margin-bottom: 14px;
-    }
-
-    .download-box p.meta {
-      color: var(--text-muted);
-      margin-top: 18px;
       font-size: 0.95rem;
-      letter-spacing: 0.5px;
+      margin-bottom: 24px;
     }
 
-    .btn-download-lg {
-      padding: 18px 42px;
-      font-size: 1.12rem;
-      margin-top: 24px;
-    }
-
-    /* 6. Contact Section */
-    .contact-container {
-      max-width: 640px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 40px 32px;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-black);
-      color: var(--text-white);
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.25s;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--neon-green);
-    }
-
-    .contact-note {
-      text-align: center;
-      margin-top: 22px;
-      color: var(--neon-green);
+    .protected-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 120, 212, 0.14);
+      color: var(--ms-blue-light);
+      border: 1px solid rgba(0, 120, 212, 0.35);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.95rem;
+      width: fit-content;
     }
 
-    .form-success {
-      display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: var(--neon-green);
-      text-align: center;
-      font-size: 0.95rem;
+    /* Features Section */
+    .features-band {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 28px 22px;
+      transition: border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--ms-blue);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border-subtle);
       background: var(--bg-black);
+      border-top: 1px solid var(--border-color);
       padding: 36px 6%;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.92rem;
     }
 
-    footer .made-in {
-      margin-top: 8px;
-      color: var(--text-white);
-      font-weight: 600;
-    }
-
-    /* Demo Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal.active {
-      display: flex;
-    }
-
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--neon-green);
-      border-radius: 20px;
-      padding: 32px;
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
     /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 56px;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .robots-grid,
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 768px) {
-      .menu-btn {
+      .menu-toggle {
         display: block;
       }
 
-      nav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(3, 7, 18, 0.98);
-        flex-direction: column;
-        padding: 24px 6%;
-        gap: 18px;
-        border-bottom: 1px solid var(--border-subtle);
+      .nav-right {
         display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #0A0B0E;
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 6%;
+        gap: 18px;
       }
 
-      nav.open {
+      .nav-right.active {
         display: flex;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+      }
+
+      .robots-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
+  <!-- Top Navbar -->
+  <header class="navbar">
     <a href="#" class="logo">
-      <span class="logo-dot"></span>
-      NEXL C-CORP
+      <span class="logo-icon" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      VAYU Robotics
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    <nav id="navMenu">
-      <a href="#features">Features</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#robots">Robots</a>
-      <a href="#contact">Contact</a>
-      <a href="#download" class="nav-cta">Download APK</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+    <nav class="nav-right" id="navMenu">
+      <ul class="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#robots">Robots</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+      <a href="#download" class="btn-primary">Get VAYU App</a>
     </nav>
   </header>
 
-  <!-- 1. Hero Section -->
-  <section class="hero">
+  <!-- Hero Section -->
+  <section class="hero" id="products">
     <div class="hero-content">
-      <span class="badge">Autonomous Mobile Robot OS</span>
-      <h1>VAYU 1.0 - AMR WAREHOUSE</h1>
-      <p>India's Smartest Warehouse Robot OS</p>
-      <div class="hero-buttons">
-        <a href="VAYU.apk" download class="btn btn-primary">Download APK</a>
-        <button id="watchDemoBtn" class="btn btn-secondary">Watch Demo</button>
+      <span class="hero-tag">Autonomous Mobile Robots</span>
+      <h1>Future of Warehouse Robotics.</h1>
+      <p>Intelligent autonomous robots engineered for modern warehouses—combining speed, safety, and enterprise-grade control.</p>
+      <div class="hero-actions">
+        <a href="#robots" class="btn-primary">Explore Robots</a>
+        <a href="#download" class="btn-secondary">Download App</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <img src="82339.jpg" alt="VAYU Autonomous Warehouse Robot" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+        <div class="hero-fallback" id="heroFallback">
+          <div class="emoji" role="img" aria-label="Robot">🤖</div>
+          <span style="color: #4DA3FF; font-weight: 600; letter-spacing: 1px;">VAYU AMR FLEET</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Features Section -->
-  <section id="features" class="section-dark">
+  <!-- 3 Robot Cards -->
+  <section class="section" id="robots">
     <div class="section-header">
-      <h2>Built for Zero-Error Operations</h2>
-      <p>Enterprise-grade security and real-time fleet control in a single Android OS.</p>
+      <h2>Autonomous Robot Fleet</h2>
+      <p>Built for heavy loads, precision picking, and high-speed warehouse delivery.</p>
     </div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🔐</div>
-        <h3>AEGIS KEY Security</h3>
-        <p>1 Robot = 1 Key = 1 OTP. Military-grade cryptographic handshake for every unit.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔗</div>
-        <h3>Serial Number Lock</h3>
-        <p>Key sirf usi Robot me chalegi. Hardware-bound licensing prevents unauthorized access.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📊</div>
-        <h3>Live Dashboard</h3>
-        <p>Add Robot, Show Robots, Send Task — manage your entire fleet from one clean interface.</p>
-      </div>
-      <div class="feature-card danger">
-        <div class="feature-icon">🛑</div>
-        <h3>Emergency STOP</h3>
-        <p>1 Click me saare Robot Ruk jayenge. Instant fail-safe override whenever you need it.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- 3. How It Works -->
-  <section id="how-it-works">
-    <div class="section-header">
-      <h2>How It Works</h2>
-      <p>Get your AMR fleet live in under 3 minutes.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Step 1: APK Download Karo</h3>
-        <p>Apne Android controller ya tablet par VAYU 1.0 APK install karein.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Step 2: Robot Serial Number + AEGIS KEY Daalo</h3>
-        <p>Hardware serial number aur apna unique AEGIS KEY enter karein.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>Step 3: OTP Verify Karo, Dashboard Khul Jayega</h3>
-        <p>One-time OTP verify hote hi live robot dashboard unlock ho jayega.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Robots Section -->
-  <section id="robots" class="section-dark">
-    <div class="section-header">
-      <h2>Live Fleet Status</h2>
-      <p>Connected VAYU 1.0 autonomous units operating inside the warehouse.</p>
-    </div>
-    <div class="robots-grid">
+    <div class="robots-grid" id="pricing">
       <div class="robot-card">
         <div>
-          <div class="robot-top">
-            <span class="robot-id">VAYU-RBT-001</span>
-            <span class="status-pill"><span class="status-dot"></span> Online / Working</span>
-          </div>
-          <h3>Warehouse Loader</h3>
-          <p>Heavy pallet transport and automated bay loading with real-time pathfinding.</p>
+          <span class="robot-id">VAYU-RBT-001</span>
+          <h3>Heavy Lifting Robot, 500kg</h3>
+          <p>High-torque autonomous platform built to move heavy pallets and industrial cargo safely across warehouse floors.</p>
         </div>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
 
       <div class="robot-card">
         <div>
-          <div class="robot-top">
-            <span class="robot-id">VAYU-RBT-002</span>
-            <span class="status-pill"><span class="status-dot"></span> Online / Working</span>
-          </div>
-          <h3>Shelf Mover</h3>
-          <p>Precision rack relocation and pick-station alignment across warehouse aisles.</p>
+          <span class="robot-id">VAYU-RBT-002</span>
+          <h3>Pick &amp; Place Robot</h3>
+          <p>Precision robotic unit designed for automated sorting, shelf handling, and accurate fulfillment workflows.</p>
         </div>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
 
       <div class="robot-card">
         <div>
-          <div class="robot-top">
-            <span class="robot-id">VAYU-RBT-003</span>
-            <span class="status-pill"><span class="status-dot"></span> Online / Working</span>
-          </div>
-          <h3>Delivery Bot</h3>
-          <p>High-speed internal dispatch between packing zones and outbound docks.</p>
+          <span class="robot-id">VAYU-RBT-003</span>
+          <h3>High Speed Delivery Robot</h3>
+          <p>Agile, collision-avoiding AMR engineered for rapid point-to-point parcel movement in busy warehouse aisles.</p>
         </div>
+        <span class="protected-badge">🔒 Serial + Key Protected</span>
       </div>
     </div>
   </section>
 
-  <!-- 5. Download Section -->
-  <section id="download">
-    <div class="download-box">
-      <h2>Ready to Deploy VAYU 1.0?</h2>
-      <p style="color: var(--text-muted);">Experience India's next-generation AMR Warehouse Robot OS.</p>
-      <a href="VAYU.apk" download class="btn btn-primary btn-download-lg">Download VAYU 1.0 APK - Free</a>
-      <p class="meta">Version 1.0 | Size 25MB | Android 8+</p>
-    </div>
-  </section>
+  <!-- 4 Features Section -->
+  <div class="features-band" id="solutions">
+    <section class="section">
+      <div class="section-header">
+        <h2>Enterprise-Grade Features</h2>
+        <p>Everything you need to run and protect your autonomous warehouse fleet.</p>
+      </div>
 
-  <!-- 6. Contact Section -->
-  <section id="contact" class="section-dark">
-    <div class="section-header">
-      <h2>Get Your AEGIS KEY</h2>
-      <p>Request access, enterprise licensing, or technical onboarding.</p>
-    </div>
-    <div class="contact-container">
-      <form id="contactForm">
-        <div class="form-group">
-          <label for="name">Naam</label>
-          <input type="text" id="name" placeholder="Apna naam daalo" required>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🛡️</span>
+          <h3>100% Secure (Serial + Key + OTP)</h3>
+          <p>Multi-layer authentication ensures only verified operators can access and command your robots.</p>
         </div>
-        <div class="form-group">
-          <label for="company">Company</label>
-          <input type="text" id="company" placeholder="Company ka naam" required>
+
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Super Fast</h3>
+          <p>Low-latency task dispatch and optimized routing keep warehouse operations moving smoothly.</p>
         </div>
-        <div class="form-group">
-          <label for="phone">Phone</label>
-          <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+
+        <div class="feature-card">
+          <span class="feature-icon">🧠</span>
+          <h3>Smart AI</h3>
+          <p>Intelligent navigation and obstacle detection adapt in real time to changing aisles.</p>
         </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" rows="4" placeholder="Kitne robots ke liye AEGIS KEY chahiye?" required></textarea>
+
+        <div class="feature-card" id="download">
+          <span class="feature-icon">📱</span>
+          <h3>App Control</h3>
+          <p>Monitor live fleet status, assign tasks, and trigger emergency stops directly from the VAYU App.</p>
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
-        <div class="form-success" id="formSuccess">
-          Request received! NEXL C-CORP team jald hi aapse contact karegi.
-        </div>
-      </form>
-      <p class="contact-note">Contact NEXL C-CORP for AEGIS KEY</p>
-    </div>
-  </section>
+      </div>
+    </section>
+  </div>
 
   <!-- Footer -->
-  <footer>
-    <p>© 2026 NEXL C-CORP. All Rights Reserved.</p>
-    <p class="made-in">Made in India 🇮🇳</p>
+  <footer id="support">
+    <p>&copy; 2026 VAYU Robotics. Made in India</p>
   </footer>
 
-  <!-- Demo Modal -->
-  <div class="modal" id="demoModal">
-    <div class="modal-content">
-      <button class="modal-close" id="closeModal">×</button>
-      <h3 style="margin-bottom: 12px; font-size: 1.4rem;">VAYU 1.0 Live Demo</h3>
-      <p style="color: var(--text-muted); margin-bottom: 24px;">
-        Demo preview jald hi yahan live hoga. Tab tak APK download karke directly apne Android device par explore karein.
-      </p>
-      <a href="VAYU.apk" download class="btn 
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a, .btn-primary').forEach(item => {
+      item.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
