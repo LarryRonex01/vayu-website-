@@ -22,14 +22,17 @@ BG_DARK_BLUE = get_color_from_hex("#071124")
 CARD_BLUE = get_color_from_hex("#0E203F")
 BORDER_BLUE = get_color_from_hex("#1D3B6E")
 GREEN_ACCENT = get_color_from_hex("#22C55E")
-GREEN_DARK = get_color_from_hex("#15803D")
 RED_ESTOP = get_color_from_hex("#DC2626")
-RED_DARK = get_color_from_hex("#991B1B")
 TEXT_WHITE = get_color_from_hex("#F8FAFC")
 TEXT_MUTED = get_color_from_hex("#94A3B8")
 AMBER_WARN = get_color_from_hex("#F59E0B")
 
-VALID_AEGIS_KEY = "JB38N-AEGIS-BH85N-QBJPN-CG825"
+ROBOT_AEGIS_KEYS = {
+    "VAYU-RBT-001": "JB38N-AEGIS-BH85N-QBJPN-CG825",
+    "VAYU-RBT-002": "KX92L-AEGIS-MT41P-RWNQD-ZL710",
+    "VAYU-RBT-003": "PM47V-AEGIS-YT63K-HBCMF-NQ508",
+}
+VALID_OTP = "123456"
 MAX_FAILED_ATTEMPTS = 3
 LOCK_DURATION_SECONDS = 5 * 60  # 5 minutes
 
@@ -74,10 +77,8 @@ class KeyScreen(Screen):
         )
         set_bg_color(root, BG_DARK_BLUE)
 
-        # Top Spacer
-        root.add_widget(BoxLayout(size_hint_y=0.12))
+        root.add_widget(BoxLayout(size_hint_y=0.08))
 
-        # Header Card
         header_box = BoxLayout(
             orientation="vertical",
             padding=dp(18),
@@ -111,18 +112,17 @@ class KeyScreen(Screen):
         header_box.add_widget(sub_lbl)
         root.add_widget(header_box)
 
-        # Key Form Box
         form_box = BoxLayout(
             orientation="vertical",
             padding=dp(18),
-            spacing=dp(14),
+            spacing=dp(12),
             size_hint_y=None,
-            height=dp(220),
+            height=dp(285),
         )
         set_bg_color(form_box, CARD_BLUE)
 
         prompt_lbl = Label(
-            text="Security Verification",
+            text="Robot Binding & Key Verification",
             font_size=dp(14),
             bold=True,
             color=TEXT_MUTED,
@@ -131,6 +131,19 @@ class KeyScreen(Screen):
             halign="left",
         )
         prompt_lbl.bind(size=prompt_lbl.setter("text_size"))
+
+        self.serial_input = TextInput(
+            hint_text="Robot Serial Number (Ex: VAYU-RBT-001)",
+            multiline=False,
+            font_size=dp(15),
+            padding=[dp(14), dp(14)],
+            background_color=BG_DARK_BLUE,
+            foreground_color=TEXT_WHITE,
+            hint_text_color=TEXT_MUTED,
+            cursor_color=GREEN_ACCENT,
+            size_hint_y=None,
+            height=dp(52),
+        )
 
         self.key_input = TextInput(
             hint_text="AEGIS KEY Daalo",
@@ -154,11 +167,11 @@ class KeyScreen(Screen):
         self.verify_btn.bind(on_release=self.verify_key)
 
         form_box.add_widget(prompt_lbl)
+        form_box.add_widget(self.serial_input)
         form_box.add_widget(self.key_input)
         form_box.add_widget(self.verify_btn)
         root.add_widget(form_box)
 
-        # Status / Error / Lock Label
         self.status_lbl = Label(
             text="",
             font_size=dp(14),
@@ -167,12 +180,12 @@ class KeyScreen(Screen):
             halign="center",
             valign="middle",
             size_hint_y=None,
-            height=dp(85),
+            height=dp(90),
         )
         self.status_lbl.bind(size=self.status_lbl.setter("text_size"))
         root.add_widget(self.status_lbl)
 
-        root.add_widget(BoxLayout(size_hint_y=0.25))
+        root.add_widget(BoxLayout(size_hint_y=0.2))
         self.add_widget(root)
 
         self._load_lock_state()
@@ -213,8 +226,14 @@ class KeyScreen(Screen):
     def is_locked(self):
         return time.time() < self.lock_until
 
+    def trigger_lockout(self):
+        self.lock_until = time.time() + LOCK_DURATION_SECONDS
+        self._save_lock_state()
+        self._start_lock_timer()
+
     def _start_lock_timer(self):
         self.verify_btn.disabled = True
+        self.serial_input.disabled = True
         self.key_input.disabled = True
         self._update_lock_label(0)
         if self.lock_event is None:
@@ -227,9 +246,10 @@ class KeyScreen(Screen):
             self.failed_attempts = 0
             self._save_lock_state()
             self.verify_btn.disabled = False
+            self.serial_input.disabled = False
             self.key_input.disabled = False
             self.status_lbl.color = GREEN_ACCENT
-            self.status_lbl.text = "Lock removed. Enter AEGIS KEY."
+            self.status_lbl.text = "Lock removed. Enter Robot Serial & AEGIS KEY."
             if self.lock_event is not None:
                 self.lock_event.cancel()
                 self.lock_event = None
@@ -247,30 +267,179 @@ class KeyScreen(Screen):
             self._start_lock_timer()
             return
 
-        entered = self.key_input.text.strip()
-        if entered == VALID_AEGIS_KEY:
+        entered_serial = self.serial_input.text.strip().upper()
+        entered_key = self.key_input.text.strip()
+        expected_key = ROBOT_AEGIS_KEYS.get(entered_serial)
+
+        if expected_key is not None and entered_key == expected_key:
             self.failed_attempts = 0
             self.lock_until = 0.0
             self._save_lock_state()
             self.status_lbl.text = ""
             self.key_input.text = ""
+            app = App.get_running_app()
+            app.verified_serial = entered_serial
+            otp_screen = self.manager.get_screen("otp_screen")
+            otp_screen.reset_attempts()
             self.manager.transition = SlideTransition(direction="left")
-            self.manager.current = "dashboard"
+            self.manager.current = "otp_screen"
             return
 
         self.failed_attempts += 1
         chances_left = MAX_FAILED_ATTEMPTS - self.failed_attempts
 
         if chances_left <= 0:
-            self.lock_until = time.time() + LOCK_DURATION_SECONDS
-            self._save_lock_state()
-            self._start_lock_timer()
+            self.trigger_lockout()
         else:
             self._save_lock_state()
             self.status_lbl.color = RED_ESTOP
             self.status_lbl.text = (
-                f"WRONG KEY! Access Denied! {chances_left} Chance Bache Hai"
+                f"KEY IS NOT FOR THIS ROBOT!\n{chances_left} Chance Bache Hai"
             )
+
+
+class OtpScreen(Screen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.otp_failed_attempts = 0
+
+        root = BoxLayout(
+            orientation="vertical",
+            padding=dp(22),
+            spacing=dp(16),
+        )
+        set_bg_color(root, BG_DARK_BLUE)
+
+        root.add_widget(BoxLayout(size_hint_y=0.12))
+
+        header_box = BoxLayout(
+            orientation="vertical",
+            padding=dp(18),
+            spacing=dp(6),
+            size_hint_y=None,
+            height=dp(115),
+        )
+        set_bg_color(header_box, CARD_BLUE)
+
+        title_lbl = Label(
+            text="6-DIGIT OTP VERIFICATION",
+            font_size=dp(20),
+            bold=True,
+            color=GREEN_ACCENT,
+            halign="center",
+        )
+        title_lbl.bind(size=title_lbl.setter("text_size"))
+
+        self.serial_lbl = Label(
+            text="Robot: Unbound",
+            font_size=dp(13),
+            bold=True,
+            color=TEXT_MUTED,
+            halign="center",
+        )
+        self.serial_lbl.bind(size=self.serial_lbl.setter("text_size"))
+
+        header_box.add_widget(title_lbl)
+        header_box.add_widget(self.serial_lbl)
+        root.add_widget(header_box)
+
+        form_box = BoxLayout(
+            orientation="vertical",
+            padding=dp(18),
+            spacing=dp(14),
+            size_hint_y=None,
+            height=dp(215),
+        )
+        set_bg_color(form_box, CARD_BLUE)
+
+        self.otp_input = TextInput(
+            hint_text="6-Digit OTP Daalo",
+            multiline=False,
+            input_filter="int",
+            font_size=dp(20),
+            padding=[dp(14), dp(14)],
+            background_color=BG_DARK_BLUE,
+            foreground_color=TEXT_WHITE,
+            hint_text_color=TEXT_MUTED,
+            cursor_color=GREEN_ACCENT,
+            size_hint_y=None,
+            height=dp(56),
+        )
+        self.otp_input.bind(text=self._limit_otp_length)
+
+        verify_otp_btn = StyledButton(
+            text="VERIFY OTP",
+            bg_color=GREEN_ACCENT,
+            text_color=BG_DARK_BLUE,
+        )
+        verify_otp_btn.bind(on_release=self.verify_otp)
+
+        back_btn = StyledButton(
+            text="Back to Key Screen",
+            bg_color=BORDER_BLUE,
+            text_color=TEXT_WHITE,
+        )
+        back_btn.bind(on_release=self._go_key_screen)
+
+        form_box.add_widget(self.otp_input)
+        form_box.add_widget(verify_otp_btn)
+        form_box.add_widget(back_btn)
+        root.add_widget(form_box)
+
+        self.status_lbl = Label(
+            text="",
+            font_size=dp(14),
+            bold=True,
+            color=RED_ESTOP,
+            halign="center",
+            size_hint_y=None,
+            height=dp(75),
+        )
+        self.status_lbl.bind(size=self.status_lbl.setter("text_size"))
+        root.add_widget(self.status_lbl)
+
+        root.add_widget(BoxLayout(size_hint_y=0.25))
+        self.add_widget(root)
+
+    def _limit_otp_length(self, instance, value):
+        if len(value) > 6:
+            instance.text = value[:6]
+
+    def reset_attempts(self):
+        self.otp_failed_attempts = 0
+        self.otp_input.text = ""
+        self.status_lbl.text = ""
+        app = App.get_running_app()
+        self.serial_lbl.text = f"Robot: {app.verified_serial or 'Unbound'}"
+
+    def verify_otp(self, instance):
+        entered_otp = self.otp_input.text.strip()
+        if entered_otp == VALID_OTP:
+            self.otp_failed_attempts = 0
+            self.otp_input.text = ""
+            self.status_lbl.text = ""
+            self.manager.transition = SlideTransition(direction="left")
+            self.manager.current = "dashboard"
+            return
+
+        self.otp_failed_attempts += 1
+        chances_left = MAX_FAILED_ATTEMPTS - self.otp_failed_attempts
+
+        if chances_left <= 0:
+            self.otp_input.text = ""
+            key_screen = self.manager.get_screen("key_screen")
+            key_screen.trigger_lockout()
+            self.manager.transition = SlideTransition(direction="right")
+            self.manager.current = "key_screen"
+        else:
+            self.status_lbl.color = RED_ESTOP
+            self.status_lbl.text = f"WRONG OTP! {chances_left} Chance Bache Hai"
+
+    def _go_key_screen(self, instance):
+        self.otp_input.text = ""
+        self.status_lbl.text = ""
+        self.manager.transition = SlideTransition(direction="right")
+        self.manager.current = "key_screen"
 
 
 class DashboardScreen(Screen):
@@ -279,7 +448,6 @@ class DashboardScreen(Screen):
         root = BoxLayout(orientation="vertical", padding=dp(20), spacing=dp(16))
         set_bg_color(root, BG_DARK_BLUE)
 
-        # Banner
         banner = BoxLayout(
             orientation="vertical",
             padding=dp(16),
@@ -310,7 +478,6 @@ class DashboardScreen(Screen):
         banner.add_widget(company)
         root.add_widget(banner)
 
-        # E-Stop Status Strip
         self.estop_banner = Label(
             text="SYSTEM STATUS: ACTIVE",
             font_size=dp(13),
@@ -321,7 +488,6 @@ class DashboardScreen(Screen):
         )
         root.add_widget(self.estop_banner)
 
-        # 4 Main Buttons
         btn_box = BoxLayout(orientation="vertical", spacing=dp(14), size_hint_y=None, height=dp(260))
 
         btn_add = StyledButton(
@@ -360,7 +526,6 @@ class DashboardScreen(Screen):
 
         root.add_widget(BoxLayout(size_hint_y=1))
 
-        # Lock / Logout Footer Button
         btn_lock = StyledButton(
             text="Lock Console (Key Screen)",
             bg_color=BORDER_BLUE,
@@ -466,182 +631,4 @@ class AddRobotScreen(Screen):
         self.status_spinner = Spinner(
             text="Online",
             values=("Online", "Offline", "Working"),
-            size_hint_y=None,
-            height=dp(48),
-            background_normal="",
-            background_color=BORDER_BLUE,
-            color=TEXT_WHITE,
-        )
-
-        save_btn = StyledButton(
-            text="Save Robot",
-            bg_color=GREEN_ACCENT,
-            text_color=BG_DARK_BLUE,
-        )
-        save_btn.bind(on_release=self.save_robot)
-
-        card.add_widget(self.name_input)
-        card.add_widget(self.id_input)
-        card.add_widget(self.status_spinner)
-        card.add_widget(save_btn)
-        root.add_widget(card)
-
-        self.feedback_lbl = Label(
-            text="",
-            font_size=dp(14),
-            bold=True,
-            color=GREEN_ACCENT,
-            halign="center",
-            size_hint_y=None,
-            height=dp(50),
-        )
-        self.feedback_lbl.bind(size=self.feedback_lbl.setter("text_size"))
-        root.add_widget(self.feedback_lbl)
-
-        root.add_widget(BoxLayout(size_hint_y=1))
-
-        back_btn = StyledButton(
-            text="Back to Dashboard",
-            bg_color=BORDER_BLUE,
-            text_color=TEXT_WHITE,
-        )
-        back_btn.bind(on_release=self._go_dashboard)
-        root.add_widget(back_btn)
-
-        self.add_widget(root)
-
-    def save_robot(self, instance):
-        name = self.name_input.text.strip()
-        robot_id = self.id_input.text.strip().upper()
-        status = self.status_spinner.text
-
-        if not name or not robot_id:
-            self.feedback_lbl.color = RED_ESTOP
-            self.feedback_lbl.text = "Please enter both Robot Name and Robot ID."
-            return
-
-        app = App.get_running_app()
-        app.robots.append(
-            {
-                "name": name,
-                "id": robot_id,
-                "status": status,
-            }
-        )
-        app.emergency_stopped = False
-
-        self.name_input.text = ""
-        self.id_input.text = ""
-        self.feedback_lbl.color = GREEN_ACCENT
-        self.feedback_lbl.text = f"Added {name} ({robot_id}) - Status: {status}"
-
-    def _go_dashboard(self, instance):
-        self.feedback_lbl.text = ""
-        self.manager.transition = SlideTransition(direction="right")
-        self.manager.current = "dashboard"
-
-
-class ShowRobotsScreen(Screen):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        root = BoxLayout(orientation="vertical", padding=dp(18), spacing=dp(12))
-        set_bg_color(root, BG_DARK_BLUE)
-
-        title = Label(
-            text="SHOW ROBOTS",
-            font_size=dp(20),
-            bold=True,
-            color=GREEN_ACCENT,
-            size_hint_y=None,
-            height=dp(44),
-        )
-        root.add_widget(title)
-
-        scroll = ScrollView(do_scroll_x=False)
-        self.list_container = GridLayout(
-            cols=1,
-            spacing=dp(10),
-            size_hint_y=None,
-            padding=[0, dp(4), 0, dp(4)],
-        )
-        self.list_container.bind(minimum_height=self.list_container.setter("height"))
-        scroll.add_widget(self.list_container)
-        root.add_widget(scroll)
-
-        back_btn = StyledButton(
-            text="Back to Dashboard",
-            bg_color=BORDER_BLUE,
-            text_color=TEXT_WHITE,
-        )
-        back_btn.bind(on_release=self._go_dashboard)
-        root.add_widget(back_btn)
-
-        self.add_widget(root)
-
-    def on_pre_enter(self, *args):
-        self.refresh_list()
-
-    def refresh_list(self):
-        self.list_container.clear_widgets()
-        app = App.get_running_app()
-
-        if not app.robots:
-            empty = Label(
-                text="No robots added yet. Use 'Add Robot'.",
-                color=TEXT_MUTED,
-                font_size=dp(14),
-                size_hint_y=None,
-                height=dp(60),
-            )
-            self.list_container.add_widget(empty)
-            return
-
-        for robot in app.robots:
-            row = BoxLayout(
-                orientation="horizontal",
-                padding=dp(14),
-                spacing=dp(10),
-                size_hint_y=None,
-                height=dp(76),
-            )
-            set_bg_color(row, CARD_BLUE)
-
-            info = Label(
-                text=f"{robot['name']}\nID: {robot['id']}",
-                color=TEXT_WHITE,
-                bold=True,
-                font_size=dp(15),
-                halign="left",
-                valign="middle",
-            )
-            info.bind(size=info.setter("text_size"))
-
-            status = robot["status"]
-            if status == "Online":
-                status_color = GREEN_ACCENT
-            elif status == "Working":
-                status_color = AMBER_WARN
-            else:
-                status_color = RED_ESTOP
-
-            status_lbl = Label(
-                text=f"Status: {status}",
-                color=status_color,
-                bold=True,
-                font_size=dp(14),
-                size_hint_x=0.45,
-                halign="right",
-                valign="middle",
-            )
-            status_lbl.bind(size=status_lbl.setter("text_size"))
-
-            row.add_widget(info)
-            row.add_widget(status_lbl)
-            self.list_container.add_widget(row)
-
-    def _go_dashboard(self, instance):
-        self.manager.transition = SlideTransition(direction="right")
-        self.manager.current = "dashboard"
-
-
-class SendTaskScree
+            si
